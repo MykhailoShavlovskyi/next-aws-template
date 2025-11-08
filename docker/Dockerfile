@@ -7,7 +7,7 @@ WORKDIR /app
 
 # Install dependencies
 RUN apk add --no-cache libc6-compat # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
-COPY package.json package-lock.json* ./
+COPY ./package.json package-lock.json* ./
 RUN npm ci --frozen-lockfile
 
 # Builder
@@ -16,7 +16,7 @@ WORKDIR /app
 
 # Copy dependencies
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY ./ .
 
 # Build the app
 RUN npx next build
